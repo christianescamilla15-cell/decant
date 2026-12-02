@@ -72,12 +72,12 @@ jobs:
         lenguaje: [python]   # C# va en su propio job, compilado; + javascript-typescript si hay front
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           languages: ${{ matrix.lenguaje }}
           queries: security-and-quality
           build-mode: none     # Python nunca se compila
-      - uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
 
   # C# COMPILADO (build-mode manual): sin compilar, CodeQL adivina tipos y dependencias y pierde flujos que pasan
   # por los paquetes; compilando ve el mismo programa que corre. Job propio para medir su estabilidad antes de
@@ -96,7 +96,7 @@ jobs:
           dotnet-version: '10.0.x'
           cache: true
           cache-dependency-path: '**/packages.lock.json'
-      - uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           languages: csharp
           queries: security-and-quality
@@ -104,7 +104,7 @@ jobs:
       - run: dotnet restore Decant.slnx --locked-mode
       # sin compilación compartida: el rastreador de CodeQL debe ver cada invocación del compilador
       - run: dotnet build Decant.slnx -c Release --no-restore --no-incremental -p:UseSharedCompilation=false
-      - uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           category: /language:csharp
 
@@ -129,7 +129,7 @@ jobs:
       - name: depurar SARIF
         if: always()
         run: python3 herramientas/verificar_reportes.py depurar-sarif semgrep.sarif
-      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         if: always()
         with:
           sarif_file: semgrep.sarif
@@ -164,7 +164,7 @@ jobs:
           output: trivy.sarif
           # Sin esto, con format=sarif la acción descarta `severity` y bloquea con cualquier severidad.
           limit-severities-for-sarif: 'true'
-      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         if: always()
         with:
           sarif_file: trivy.sarif
@@ -181,7 +181,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+      - uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           format: spdx-json
           output-file: sbom.spdx.json
