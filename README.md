@@ -11,8 +11,8 @@ Decant reescribe un sistema de pagos internacionales de SQL Server en .NET 10 y 
 hasta que cada diferencia es cero o tiene explicación. Que las pruebas pasen no basta: las escribió la misma gente que pudo
 entender mal la regla.
 
-El banco es inventado y sus tres años de operaciones también, con errores sembrados a propósito. El método viene de tres
-modernizaciones reales.
+El banco es inventado y sus tres años de operaciones también, con errores sembrados a propósito. El método viene de
+modernizaciones reales en las que trabajé.
 
 ## Qué se comparó y qué salió
 
