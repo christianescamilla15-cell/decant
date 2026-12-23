@@ -12,7 +12,7 @@ value until every difference is either zero or explained. Passing tests aren't e
 who may have misread the rule.
 
 The bank is made up and so are its three years of transactions, with mistakes planted on purpose. The method comes from
-three real modernizations.
+real modernizations I worked on.
 
 The code and the detailed docs are in Spanish; this page covers what you need to judge the project.
 
