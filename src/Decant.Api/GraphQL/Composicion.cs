@@ -69,8 +69,8 @@ public static class Composicion
             .AddDataLoader<SolicitadoPorElCliente>()
             .AddDataLoader<LiquidadoPorElCorresponsal>()
             // Un lote se despacha cuando deja de recibir llaves (1 ms quieto), nunca por antigüedad. Con las opciones
-            // por omisión (despacho forzado a los 50 ms) una corrida bajo carga partió un lote en dos: 6 consultas en
-            // vez de 5. Una API de lectura prefiere una consulta por lote a un milisegundo menos de latencia.
+            // por omisión (0.25 ms, y despacho forzado a los 50 ms) los lotes se parten más. No es una garantía: si el
+            // servidor se detiene ese milisegundo, un lote sale en dos consultas. Lo que no pasa es que crezcan con N.
             .AddDefaultBatchDispatcher(new BatchDispatcherOptions { MaxBatchWaitTimeUs = 0, BatchSettleTimeUs = 1_000 })
             .AddErrorFilter<FiltroDeErrores>()
             // Primero de todos: también normaliza los errores de análisis y validación (no pasan por los filtros).
