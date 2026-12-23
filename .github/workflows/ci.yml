@@ -108,13 +108,15 @@ jobs:
         run: docker compose -f legado/docker-compose.yml down -v
 
   # S3 · puerta de cobertura de salidas (ADR 0014, criterio 1). Job aparte y NO requerido en el ruleset: hoy sale en
-  # rojo a propósito, porque define el alcance y lista lo que falta. Juzga la observación de ESTA corrida (artefacto
-  # del job legado) contra el inventario que sale del código en el momento y los renglones versionados; los conteos
-  # por destino quedan en el resumen del job.
+  # rojo a propósito, porque define el alcance y lista lo que falta. Su rojo se queda en él (`continue-on-error`): si
+  # pintara toda la corrida, una falla de verdad en cualquier otro job pasaría inadvertida. Juzga la observación de ESTA
+  # corrida (artefacto del job legado) contra el inventario que sale del código en el momento y los renglones
+  # versionados; los conteos por destino quedan en el resumen del job.
   puerta:
     name: puerta de cobertura de salidas (S3, no requerida todavía)
     needs: legado
     if: '!cancelled()'
+    continue-on-error: true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
