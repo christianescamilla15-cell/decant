@@ -97,7 +97,8 @@ la última escritura), extrae universo y oráculo por columna, carga el TO-BE ci
   - división entera, con una inferencia mínima de tipos.
 
   Con ellos, el catálogo propio sigue en 8 de 9 y las 6 trampas de las rondas 1 y 2 salen 6 de 6, medidas por
-  separado. **Tampoco cuenta como control**: los dos catálogos ya eran conocidos. La v4 espera la ronda 3.
+  separado. **Tampoco cuenta como control**: los dos catálogos ya eran conocidos. El control de la v4 fue la ronda 3:
+  otra vez 0 de 3.
 - **Controles públicos** ([CONTROL.md](../radiografia/CONTROL.md)). Ninguno es ya de generalización:
   WideWorldImporters es de entrenamiento y AdventureWorks fue el apartado de la v2.
   - Con la v3 aparecen 14 hallazgos nuevos y los 14 tienen la forma real. 11 son valores con espacios finales de

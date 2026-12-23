@@ -28,8 +28,9 @@ Un comando repite la comparación y escribe [el informe](paridad/informe/paridad
 ## Lo que salió mal, y sirvió
 
 - **Leer el código viejo con un programa no alcanzó.** En tres rondas se sembraron 9 errores que el autor del analizador no
-  conocía, y no vio ninguno. Comparar lo que cada programa deja escrito y lo que cada consulta devuelve sí detectó los 6
-  que tienen efecto. Por eso manda la comparación ([ronda 3](radiografia/CONTROL_CIEGO_3.md)).
+  conocía, y no vio ninguno ([la última ronda](radiografia/CONTROL_CIEGO_3.md)). Comparar lo que cada programa deja
+  escrito y lo que cada consulta devuelve sí detectó los 6 que tienen efecto ([paso 6 del plan](docs/s3/PLAN.md)). Por
+  eso manda la comparación.
 - **La comparación encontró un error del sistema nuevo:** 5 folios en otro orden, en la hora que se repite cuando termina
   el horario de verano. Ya tiene su regla y su prueba.
 - **Un error del viejo se copió a propósito.** Calcula la hora de liquidación sin contar el horario de verano. Corregirlo

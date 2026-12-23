@@ -30,8 +30,9 @@ One command repeats the comparison and writes [the report](paridad/informe/parid
 ## What went wrong, and why it helped
 
 - **Having a program read the old code wasn't enough.** Over three rounds, 9 mistakes were planted without the analyzer's
-  author knowing them, and it caught none. Comparing what each program writes and what each query returns did catch the 6
-  that have an effect. That is why the comparison has the final say ([round 3](radiografia/CONTROL_CIEGO_3.md)).
+  author knowing them, and it caught none ([the last round](radiografia/CONTROL_CIEGO_3.md)). Comparing what each program
+  writes and what each query returns did catch the 6 that have an effect ([step 6 of the plan](docs/s3/PLAN.md)). That is
+  why the comparison has the final say.
 - **The comparison found a mistake in the new system:** 5 records in a different order, during the hour that repeats when
   daylight saving ends. It now has its own rule and test.
 - **One of the old system's mistakes was copied on purpose.** It works out settlement times without daylight saving. Fixing
