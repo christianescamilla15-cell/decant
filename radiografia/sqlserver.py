@@ -15,8 +15,8 @@ from dataclasses import dataclass
 import pymssql
 
 # La misma versión que el legado (legado/docker-compose.yml); una prueba exige que coincidan.
-IMAGEN = ('mcr.microsoft.com/mssql/server:2022-CU28-ubuntu-22.04'
-          '@sha256:4525e3efac9f3e241cb003bb2ff2a82818b502f37e12049d788b1a9fa7e13b7f')
+IMAGEN = ('mcr.microsoft.com/mssql/server:2022-CU28-GDR1-ubuntu-22.04'
+          '@sha256:f30bcdd9ede0bc9edcea5423ce88a9aa1d67dd9ff91d0fd69b137a902b27acbb')
 CARPETA = '/var/opt/mssql/backup'
 
 _RESTAURAR = """

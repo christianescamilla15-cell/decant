@@ -10,7 +10,8 @@ la radiografía necesita un respaldo real que restaurar en un contenedor limpio.
 
 ## Decisión
 - SQL Server 2022 Developer (`ACCEPT_EULA=Y`) en `legado/docker-compose.yml`, con la imagen fijada por digest
-  (CU28). El contenedor limpio de la radiografía usa la misma imagen, y una prueba exige que coincidan.
+  (CU28 con su parche de seguridad, GDR1). El contenedor limpio de la radiografía usa la misma imagen, y una prueba
+  exige que coincidan.
 - El servidor vive en hora local (`TZ=America/Mexico_City`), como el legado que imita: `GETDATE()` devuelve la
   hora de la Ciudad de México.
 - **El Agent queda apagado.** El job existe en msdb (`sp_add_job` funciona sin el Agent) y la radiografía lo
@@ -29,5 +30,10 @@ la radiografía necesita un respaldo real que restaurar en un contenedor limpio.
 
 ## Consecuencias
 - Hace falta Docker y unos 4 GB de RAM por contenedor (legado + contenedor limpio de la radiografía).
+- **Fijar por digest no garantiza que la imagen siga ahí.** El 2026-12-23 Microsoft ya no servía la CU28 original
+  (404 en la etiqueta y en el digest) y todo el CI se cayó sin que nadie tocara el código. Se pasó a CU28-GDR1, la
+  misma versión acumulativa con el parche de seguridad (de 16.0.4325.4 a 16.0.4335.5). No se guarda una copia propia
+  porque la licencia de SQL Server no permite redistribuirla. Si vuelve a pasar, se cambia el digest en los dos
+  archivos y las pruebas de paridad dicen si el motor nuevo da los mismos resultados.
 - El job no se ejecuta solo. Su efecto histórico lo simula el generador, y la prueba de integración lo ejecuta
   dentro de una transacción que se revierte.
