@@ -16,7 +16,7 @@ import pymssql
 
 # La misma versión que el legado (legado/docker-compose.yml); una prueba exige que coincidan.
 IMAGEN = ('mcr.microsoft.com/mssql/server:2022-CU28-GDR1-ubuntu-22.04'
-          '@sha256:f30bcdd9ede0bc9edcea5423ce88a9aa1d67dd9ff91d0fd69b137a902b27acbb')
+          '@sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff')
 CARPETA = '/var/opt/mssql/backup'
 
 _RESTAURAR = """
