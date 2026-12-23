@@ -156,8 +156,9 @@ los avisos de seguridad revisados.
 - **Sin mutaciones.** Los filtros son los argumentos de REST (no hay filtrado arbitrario a la base) y las listas son
   páginas por cursor con llave de conjunto.
 - **Sin N+1, contado en PostgreSQL.** Una página de 1, 10 o 60 operaciones con su orden, sus dos listas de partidas y
-  la vuelta a la operación cuesta **5 consultas SQL** (cuatro cargadores por lote). El mismo grafo por el detalle
-  REST, uno por uno, cuesta 4 por operación.
+  la vuelta a la operación cuesta **5 consultas SQL** (cuatro cargadores por lote). Con el servidor saturado un lote
+  puede salir en dos, y entonces son 6; nunca una por operación. El mismo grafo por el detalle REST, uno por uno,
+  cuesta 4 por operación.
 - **Límites.** Profundidad 8, costo 10,000 (la página legítima más cara cuesta 4,112), documento de 64 KiB, sólo POST
   con JSON y sin lotes. Lo abusivo se rechaza antes de ejecutar, con su código y **0 consultas SQL**.
 - **Introspección según el ambiente:** sí en Desarrollo y Pruebas, no en Producción.
@@ -204,7 +205,7 @@ JSON
   - lo que pierde el delta por la pantalla;
   - los espacios finales contados en el motor y la medición separada por catálogo.
 
-- `dotnet test Decant.slnx`: 261 pruebas del TO-BE.
+- `dotnet test Decant.slnx`: 262 pruebas del TO-BE.
   - `Decant.Domain.Tests` (85): cada regla con casos reales del respaldo (operaciones, comisiones, horas en las tres
     ventanas de horario, una vencida la noche del cambio de horario, mensajes reales del buzón: una fila por cada
     variante de formato que existe entre sus 150,124 mensajes), bordes e invariantes. Mutación del dominio con
@@ -215,12 +216,12 @@ JSON
     invariantes del lote (dos veces no duplica, permutado da lo mismo, un archivo dañado no detiene a los demás, un
     rechazo de negocio no es error técnico ni se reintenta). También las lecturas por página y por lote (página de 1
     a 100, rango al derecho, cada lista por lo que es).
-  - `Decant.Infrastructure.Tests` (36) y `Decant.Api.Tests` (86): EF Core, COPY y la API completa contra PostgreSQL
+  - `Decant.Infrastructure.Tests` (36) y `Decant.Api.Tests` (87): EF Core, COPY y la API completa contra PostgreSQL
     real con Testcontainers: rutas que no salen de la carpeta del universo, bordes de fecha (día local de 23 y 25
     horas, rangos inclusivos), el estatus como texto de ida y vuelta, cargas simultáneas
     contra los índices únicos, la migración nueva sobre una base con datos (y su reversa), el contrato de errores
     `problem+json` (sin autenticación en el alcance: [ADR 0012](adr/0012-api-sin-autenticacion-en-el-alcance-de-la-demo.md))
-    y que cada propiedad de la configuración se lea de su clave. Para GraphQL (53 de las 86, en
+    y que cada propiedad de la configuración se lea de su clave. Para GraphQL (54 de las 87, en
     `tests/Decant.Api.Tests/GraphQL`):
     - la paridad campo por campo con REST, también recorrida por cursor;
     - el N+1 contado con un interceptor de EF Core;

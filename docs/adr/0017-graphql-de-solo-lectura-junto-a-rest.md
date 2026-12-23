@@ -108,7 +108,8 @@ GraphQL resuelve eso en una petición, pero trae riesgos propios:
   revisan los avisos.
 - Evidencia medida (pruebas en `tests/Decant.Api.Tests/GraphQL`):
   - una página de 1, 10 o 60 operaciones con su orden, sus partidas y la vuelta a la operación cuesta **5
-    consultas SQL**;
+    consultas SQL**. La biblioteca cierra cada lote por tiempo (1 ms sin llaves nuevas), así que un servidor saturado
+    puede partir uno en dos: se vio en CI, 6 en vez de 5. No crece con el número de operaciones;
   - lo rechazado por límites, argumentos o documento inválido cuesta **0**;
   - el detalle, la lista y el reporte coinciden campo por campo con REST, también en los días de 23 y 25 horas.
 - La arquitectura lo hace cumplir: fuera de la API nadie conoce HotChocolate, GreenDonut ni ChilliCream (ni por

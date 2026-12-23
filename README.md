@@ -106,7 +106,7 @@ python -m radiografia.medicion --trampas legado/TRAMPAS.md \
 ## Más detalle
 
 - [Resultados completos](docs/resultados.md): qué se midió, cómo y con qué controles.
-- [Pruebas](docs/resultados.md#pruebas): 181 sin base, 16 contra SQL Server, 261 de .NET y 8 sobre el informe.
+- [Pruebas](docs/resultados.md#pruebas): 181 sin base, 16 contra SQL Server, 262 de .NET y 8 sobre el informe.
 - [Arquitectura](docs/arquitectura/README.md) y [decisiones](docs/adr).
 
 ## Seguridad

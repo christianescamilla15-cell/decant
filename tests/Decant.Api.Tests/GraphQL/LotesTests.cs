@@ -6,6 +6,8 @@ using Decant.Domain.Pagos;
 using Decant.Domain.Reproceso;
 using Decant.Infrastructure.Persistencia;
 using Decant.Infrastructure.Tests;
+using HotChocolate.Fetching;
+using Microsoft.Extensions.DependencyInjection;
 using Xunit.Abstractions;
 
 namespace Decant.Api.Tests.GraphQL;
@@ -14,6 +16,12 @@ namespace Decant.Api.Tests.GraphQL;
 /// N+1, CONTADO en PostgreSQL: una página de N operaciones con su orden, sus dos listas de partidas y la vuelta a la
 /// operación cuesta las MISMAS consultas SQL con N = 1, 10 o 60 (una por lote), mientras el detalle REST uno por uno
 /// crece con N. El contador es un interceptor de EF Core en la composición real de la API.
+/// <para>
+/// La biblioteca cierra un lote cuando lleva un rato sin recibir llaves, así que la cuenta exacta depende de que la
+/// máquina no se detenga ese rato: con el milisegundo de producción, un servidor saturado parte un lote en dos (se
+/// vio en CI: 6 consultas en vez de 5). Aquí se esperan 100 ms, para contar lotes y no pausas del procesador. Lo que
+/// sí se promete con la configuración de producción, que no crece con N, tiene su propia prueba.
+/// </para>
 /// </summary>
 [Collection(nameof(BaseDePrueba))]
 public class LotesTests(BaseDePrueba baseDePrueba, ITestOutputHelper salida) : IAsyncLifetime
@@ -28,7 +36,8 @@ public class LotesTests(BaseDePrueba baseDePrueba, ITestOutputHelper salida) : I
             await new AlmacenPostgres(contexto).GuardarAsync(Grande(Operaciones), default);
         }
 
-        _api = new ApiDePrueba(baseDePrueba.Conexion);
+        _api = new ApiDePrueba(baseDePrueba.Conexion, servicios: s => s.AddDefaultBatchDispatcher(
+            new BatchDispatcherOptions { MaxBatchWaitTimeUs = 0, BatchSettleTimeUs = 100_000 }));
     }
 
     public async Task DisposeAsync() => await _api.DisposeAsync();
@@ -90,15 +99,17 @@ public class LotesTests(BaseDePrueba baseDePrueba, ITestOutputHelper salida) : I
         }
         """;
 
-    private async Task<(int Consultas, IReadOnlyList<string> Textos)> Medir(int n)
+    private Task<(int Consultas, IReadOnlyList<string> Textos)> Medir(int n) => Medir(_api, n);
+
+    private static async Task<(int Consultas, IReadOnlyList<string> Textos)> Medir(ApiDePrueba api, int n)
     {
-        _api.Sql.Reiniciar();
-        var r = (await _api.Graphql(Pagina, new { n })).SinErrores();
+        api.Sql.Reiniciar();
+        var r = (await api.Graphql(Pagina, new { n })).SinErrores();
         var nodos = r.Datos.GetProperty("operaciones").GetProperty("nodes").EnumerateArray().ToList();
         Assert.Equal(n, nodos.Count);
         Assert.All(nodos, o => Assert.Equal(o.GetProperty("folio").GetString(),
             o.GetProperty("orden").GetProperty("operacion").GetProperty("folio").GetString()));
-        return (_api.Sql.Comandos.Count, _api.Sql.Comandos);
+        return (api.Sql.Comandos.Count, api.Sql.Comandos);
     }
 
     [Fact]
@@ -118,6 +129,19 @@ public class LotesTests(BaseDePrueba baseDePrueba, ITestOutputHelper salida) : I
 
         // La página, las órdenes de sus operaciones, las dos listas de partidas y la vuelta a las operaciones: 5.
         Assert.All(medidas.Values, c => Assert.Equal(5, c));
+    }
+
+    /// <summary>
+    /// Con la espera de producción (1 ms) un lote se puede partir, y aun así 60 operaciones cuestan unas cuantas
+    /// consultas: sin cargadores serían 241 (la página y cuatro por operación).
+    /// </summary>
+    [Fact]
+    public async Task Con_la_configuracion_de_produccion_las_consultas_no_crecen_con_las_operaciones()
+    {
+        await using var api = new ApiDePrueba(baseDePrueba.Conexion);
+        var (consultas, _) = await Medir(api, Operaciones);
+        salida.WriteLine($"GraphQL, página de {Operaciones} con la espera de producción: {consultas} consultas SQL");
+        Assert.InRange(consultas, 5, 20);
     }
 
     /// <summary>

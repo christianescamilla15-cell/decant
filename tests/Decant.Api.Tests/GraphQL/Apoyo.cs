@@ -46,12 +46,16 @@ public sealed class ApiDePrueba : IAsyncDisposable
 {
     private readonly WebApplicationFactory<Program> _base = new();
 
-    public ApiDePrueba(string conexion, string ambiente = "Pruebas")
+    public ApiDePrueba(string conexion, string ambiente = "Pruebas", Action<IServiceCollection>? servicios = null)
     {
         Fabrica = _base.WithWebHostBuilder(b => b
             .UseEnvironment(ambiente)
             .UseSetting("ConnectionStrings:Decant", conexion)
-            .ConfigureTestServices(s => s.ConfigureDbContext<DecantDbContext>(o => o.AddInterceptors(Sql))));
+            .ConfigureTestServices(s =>
+            {
+                s.ConfigureDbContext<DecantDbContext>(o => o.AddInterceptors(Sql));
+                servicios?.Invoke(s);
+            }));
         Cliente = Fabrica.CreateClient();
     }
 
