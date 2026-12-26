@@ -47,6 +47,25 @@ Un comando repite la comparación y escribe [el informe](paridad/informe/paridad
 
 La API no pide credenciales: es una demo local ([ADR 0012](docs/adr/0012-api-sin-autenticacion-en-el-alcance-de-la-demo.md)).
 
+## Con tus datos
+
+`paridad/` conoce las tablas de este banco. [`cotejo/`](cotejo) no conoce ninguna: recibe lo que exporta cada sistema en CSV
+y un archivo que dice cómo se lee.
+
+```
+python -m cotejo cotejo/ejemplo/viejo.csv cotejo/ejemplo/nuevo.csv cotejo/ejemplo/reglas.toml
+```
+
+En el ejemplo encuentra un pago con el día y el mes al revés, y uno que sólo está en el nuevo. Sólo dice «cuadra» si:
+
+- cada diferencia es cero, o está en el archivo con su motivo y quién la aceptó;
+- se compararon todas las columnas, o dice por qué alguna no;
+- se prueba a sí mismo: altera un renglón, columna por columna, y comprueba que lo nota. Así aparece la explicación tan
+  amplia que taparía un error nuevo.
+
+Usa sólo Python 3.12. Con un millón de renglones y seis columnas encontró un centavo distinto en 39 segundos, con 525 MB de
+memoria, en una laptop. No se conecta a ninguna base ni compara un renglón contra varios.
+
 ## Qué hay en cada carpeta
 
 | | |
@@ -57,6 +76,7 @@ La API no pide credenciales: es una demo local ([ADR 0012](docs/adr/0012-api-sin
 | [`src/`](src) y [`tests/`](tests) | El sistema nuevo, por capas, y sus pruebas |
 | [`paridad/`](paridad) | La comparación y su informe |
 | [`corte/`](corte) | El ensayo del día del cambio |
+| [`cotejo/`](cotejo) | La misma idea para tus datos: compara dos exportaciones cualesquiera |
 | [`docs/`](docs) | Arquitectura, [reglas con su prueba](docs/reglas.md) y decisiones |
 
 ## Cómo ejecutar

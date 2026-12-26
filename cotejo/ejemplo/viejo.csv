@@ -1,0 +1,7 @@
+folio;agencia;fec_pago;importe;estatus;capturista
+001041;Viajes Sol;05/11/2026;1,250.00;P;mlopez
+001042;Viajes Sol;05/11/2026;980.50;P;mlopez
+001043;Ruta Norte;06/11/2026;12,400.00;C;jrios
+001044;Ruta Norte;06/11/2026;310.00;P;jrios
+001045;Mar y Cielo;07/11/2026;75.25;P;mlopez
+001046;Mar y Cielo;07/11/2026;2,199.99;C;mlopez

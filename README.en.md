@@ -49,6 +49,27 @@ One command repeats the comparison and writes [the report](paridad/informe/parid
 
 The API asks for no credentials: it is a local demo ([ADR 0012](docs/adr/0012-api-sin-autenticacion-en-el-alcance-de-la-demo.md)).
 
+## With your own data
+
+`paridad/` knows this bank's tables. [`cotejo/`](cotejo) knows none: it takes what each system exports as CSV, and a file
+that says how to read it.
+
+```
+python -m cotejo cotejo/ejemplo/viejo.csv cotejo/ejemplo/nuevo.csv cotejo/ejemplo/reglas.toml
+```
+
+In the example it finds a payment with day and month swapped, and one that is only in the new system. It says they match
+only if:
+
+- every difference is zero, or is in the file with its reason and who accepted it;
+- every column was compared, or it says why one wasn't;
+- it passes its own test: it alters a row, column by column, and checks that it notices. That is how an explanation broad
+  enough to hide a new error shows up.
+
+It needs only Python 3.12, and its messages are in Spanish. With a million rows and six columns it found a one-cent
+difference in 39 seconds, using 525 MB of memory, on a laptop. It doesn't connect to any database, and it doesn't compare
+one row against several.
+
 ## Running it
 
 Docker, Python 3.12 and the .NET 10 SDK. The commands are in the [Spanish README](README.md#cómo-ejecutar).
