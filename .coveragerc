@@ -1,5 +1,5 @@
 [run]
-source = legado, radiografia, paridad, universo, corte
+source = legado, radiografia, paridad, universo, corte, cotejo
 
 [report]
 skip_empty = true

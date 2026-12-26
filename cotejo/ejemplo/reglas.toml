@@ -1,0 +1,34 @@
+# Lo que distingue un renglón de otro.
+llave = ["folio"]
+
+[archivo.viejo]
+separador = ";"
+
+# Nombre en el viejo = nombre en el nuevo, cuando no se llaman igual.
+[nombres]
+fec_pago = "fecha_pago"
+
+# Lo que no es texto. El texto se compara letra por letra.
+[leer]
+folio = { tipo = "numero" }
+importe = { tipo = "numero" }
+fec_pago = { tipo = "fecha", viejo = "%d/%m/%Y", nuevo = "%Y-%m-%d" }
+
+# Lo que no se compara, con su motivo.
+[ignorar]
+capturista = "el nuevo guarda en su bitácora quién capturó"
+
+# Las diferencias que alguien ya aceptó.
+[[explicado]]
+que = "estatus"
+viejo = "P"
+nuevo = "PAGADA"
+porque = "el nuevo escribe la palabra completa"
+acepto = "Tesorería"
+
+[[explicado]]
+que = "estatus"
+viejo = "C"
+nuevo = "CANCELADA"
+porque = "el nuevo escribe la palabra completa"
+acepto = "Tesorería"
